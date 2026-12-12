@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tula Labeller Parameters</title>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #111827; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+
+    .phone-frame {
+        width: 100%; max-width: 420px; height: 85vh; max-height: 850px;
+        background: #f4f6f9; border-radius: 40px; border: 12px solid #222;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 0 10px rgba(0,0,0,0.5);
+        overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: thin;
+    }
+    .phone-frame::-webkit-scrollbar { width: 6px; }
+    .phone-frame::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    .phone-notch {
+        position: sticky; top: 0; left: 50%; transform: translateX(-50%);
+        width: 120px; height: 25px; background: #222;
+        border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;
+        z-index: 9999; margin-bottom: -25px;
+    }
+
+    @media (max-width: 500px) {
+        body { background-color: #f4f6f9; padding: 0; align-items: flex-start; }
+        .phone-frame { max-width: 100%; height: 100vh; max-height: none; border: none; border-radius: 0; box-shadow: none; }
+        .phone-notch { display: none; }
+    }
+
+    .navbar { background-color: #0f172a; padding: 30px 20px 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f37021; }
+    .brand-title { font-size: 20px; color: #ffffff; font-weight: 800; margin: 0; }
+    .brand-title span { color: #f37021; }
+    .brand-subtitle { margin: 3px 0 0 0; font-size: 10px; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+    
+    .back-btn { background: #1e293b; color: #f37021; padding: 8px 15px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 600; border: 1px solid #334155; }
+
+    .content { padding: 20px; }
+    .page-title { color: #0f172a; font-size: 22px; font-weight: 800; margin-bottom: 5px; }
+    .page-subtitle { color: #64748b; font-size: 13px; margin-bottom: 20px; }
+
+    .section-header { background: #0f172a; color: white; padding: 10px 15px; border-radius: 6px; font-size: 14px; font-weight: 700; margin-top: 20px; margin-bottom: 10px; }
+    
+    .table-wrapper { overflow-x: auto; border-radius: 8px; border: 1px solid #e2e8f0; background: white; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 300px; }
+    th { background: #f1f5f9; color: #0f172a; padding: 10px; text-align: left; border-bottom: 2px solid #cbd5e1;}
+    td { padding: 10px; border-bottom: 1px solid #e2e8f0; color: #334155; }
+    tr:nth-child(even) td { background: #f9f9f9; }
+
+    .footer { text-align: center; padding: 20px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+    <div class="phone-frame">
+        <div class="phone-notch"></div>
+
+        <div class="navbar">
+            <div>
+                <h1 class="brand-title">TECH TERM <span>SOLUTIONS</span></h1>
+                <p class="brand-subtitle">Parameter Library</p>
+            </div>
+            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+        </div>
+
+        <div class="content">
+            <h2 class="page-title">🏷️ Tula BOPP Labeller</h2>
+            <p class="page-subtitle">MCO305 Motion Control - Sync & Glue</p>
+
+            <div class="section-header">1. MCO305 Synchronization</div>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Parameter</th><th>Description</th><th>Note</th></tr>
+                    <tr><td>33-12</td><td>Sync Position Offset</td><td>Adjust for label placement</td></tr>
+                    <tr><td>33-15</td><td>Master Mark Quantity</td><td>1</td></tr>
+                    <tr><td>33-17</td><td>Master Mark Distance</td><td>Enter Label Pitch size</td></tr>
+                    <tr><td>33-24</td><td>Sync Fault</td><td>Check error handling</td></tr>
+                </table>
+            </div>
+
+            <div class="section-header">2. Hot Melt Glue System</div>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Component</th><th>Description</th></tr>
+                    <tr><td>Glue Tank Temp</td><td>Set according to glue type (150°C)</td></tr>
+                    <tr><td>Hose Temp</td><td>Maintain fluid flow (150°C)</td></tr>
+                    <tr><td>Nozzle Temp</td><td>Prevent clogging</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 Tech Term Solutions. <br>
+                <a href="https://wa.me/+919832207841" target="_blank" style="color: #f37021; font-weight: 700; text-decoration: none;">@asikikbalofficial</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

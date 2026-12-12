@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tech Term Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #111827; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+
+    /* MOBILE FRAME */
+    .phone-frame {
+        width: 100%; max-width: 420px; height: 85vh; max-height: 850px;
+        background: #f4f6f9; border-radius: 40px; border: 12px solid #222;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 0 10px rgba(0,0,0,0.5);
+        overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: thin;
+    }
+    .phone-frame::-webkit-scrollbar { width: 6px; }
+    .phone-frame::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    .phone-notch {
+        position: sticky; top: 0; left: 50%; transform: translateX(-50%);
+        width: 120px; height: 25px; background: #222;
+        border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;
+        z-index: 9999; margin-bottom: -25px;
+    }
+
+    @media (max-width: 500px) {
+        body { background-color: #f4f6f9; padding: 0; align-items: flex-start; }
+        .phone-frame { max-width: 100%; height: 100vh; max-height: none; border: none; border-radius: 0; box-shadow: none; }
+        .phone-notch { display: none; }
+    }
+
+    .app-content { padding-bottom: 30px; }
+
+    /* NAVBAR */
+    .navbar { background-color: #0f172a; padding: 30px 20px 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f37021; flex-wrap: wrap; gap: 10px;}
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+        width: 38px; height: 38px; background: linear-gradient(135deg, #f37021 0%, #ff9a5a 100%);
+        border-radius: 8px; display: flex; justify-content: center; align-items: center;
+        box-shadow: 0 4px 10px rgba(243, 112, 33, 0.3);
+    }
+    .brand-logo svg { width: 24px; height: 24px; fill: #ffffff; }
+    .brand-title { font-size: 20px; letter-spacing: 1px; color: #ffffff; font-weight: 800; margin: 0; line-height: 1.2; }
+    .brand-title span { color: #f37021; }
+    .brand-subtitle { margin: 3px 0 0 0; font-size: 10px; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+
+    .ip-box { background: #1e293b; padding: 6px 12px; border-radius: 8px; border: 1px solid #334155; text-align: left; }
+    .ip-text { color: #e2e8f0; font-size: 11px; font-weight: 600; font-family: monospace; display: block; }
+    .loc-text { color: #cbd5e1; font-size: 10px; display: block; }
+
+    /* HERO & LOGIN */
+    #hero-section { background: #ffffff; padding: 30px 20px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+    .hero-title { color: #0f172a; font-size: 22px; margin-bottom: 10px; font-weight: 800; line-height: 1.3; }
+    .hero-title span { color: #f37021; }
+    .hero-desc { color: #475569; font-size: 13px; margin-bottom: 20px; line-height: 1.5; }
+
+    #login-section { padding: 30px 20px; display: flex; justify-content: center; }
+    .login-box { background: #ffffff; padding: 25px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); width: 100%; border-top: 5px solid #f37021; text-align: center; }
+    .login-box h2 { color: #0f172a; margin: 0 0 5px 0; font-size: 20px; }
+    .login-box p { color: #64748b; font-size: 12px; margin-bottom: 20px; }
+    .input-group { margin-bottom: 12px; text-align: left; }
+    .input-group label { font-size: 12px; font-weight: 600; color: #475569; }
+    .input-group input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; margin-top: 4px; font-size: 13px; }
+    .login-btn { width: 100%; padding: 12px; background: #f37021; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+    /* DASHBOARD */
+    #dashboard-section { display: none; padding: 20px; }
+    .search-container { margin-bottom: 20px; text-align: center; }
+    .search-form { display: flex; gap: 8px; }
+    .search-form input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+    .search-form button { padding: 10px 15px; background: #f37021; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+
+    .machine-card { background: #ffffff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 15px; border-left: 4px solid #f37021; overflow: hidden; transition: 0.3s; }
+    .machine-card:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .machine-card a { text-decoration: none; display: block; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .machine-title { font-weight: 700; color: #0f172a; font-size: 15px; }
+
+    /* FOOTER */
+    .footer { text-align: center; padding: 20px 10px; border-top: 1px solid #e2e8f0; margin-top: 20px; }
+    .footer p { font-size: 11px; color: #64748b; }
+    .footer a { color: #f37021; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+
+    <div class="phone-frame">
+        <div class="phone-notch"></div>
+        
+        <div class="app-content">
+            <div class="navbar">
+                <div class="brand-wrap">
+                    <div class="brand-logo">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#ffffff" opacity="0.8"/>
+                            <path d="M2 17L12 22L22 17" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <path d="M2 12L12 17L22 12" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="brand-title">TECH TERM <span>SOLUTIONS</span></h1>
+                        <p class="brand-subtitle">PET Packaging Engineering</p>
+                    </div>
+                </div>
+                
+                <div class="ip-box">
+                    <span id="customer-ip" class="ip-text" style="display:none;"></span>
+                    <span id="customer-location" class="loc-text" style="display:none;"></span>
+                </div>
+            </div>
+
+            <div class="hero-section" id="hero-section">
+                <h2 class="hero-title">Expert Guidance for <span>PET Bottle Packaging</span></h2>
+                <p class="hero-desc">Machine Specialist providing troubleshooting, parameter optimization, and maintenance for Filler and Labeller machines.</p>
+                <div style="margin-top: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #fff7ed; padding: 8px 18px; border-radius: 30px; border: 1px solid #ffedd5;">
+                    <i class="fa-solid fa-phone" style="color: #f37021; font-size: 14px;"></i>
+                    <a href="tel:+919832207841" style="color: #0f172a; font-weight: 700; font-size: 14px; text-decoration: none; font-family: monospace;">+91 98322 07841</a>
+                </div>
+            </div>
+
+            <div id="login-section">
+                <div class="login-box">
+                    <h2>Client Login</h2>
+                    <p>Enter credentials to access the Parameter Library.</p>
+                    <div class="input-group">
+                        <label>User ID</label>
+                        <input type="text" id="u" placeholder="Enter User ID">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="p" placeholder="Enter Password">
+                    </div>
+                    <button type="button" class="login-btn" onclick="validatePass()">Access Library</button>
+                    <p id="err" style="color: #ef4444; font-size: 12px; font-weight: 600; margin-top: 10px; display: none;">Invalid Credentials!</p>
+                </div>
+            </div>
+
+            <div id="dashboard-section">
+                <div class="search-container">
+                    <form class="search-form" method="GET" action="">
+                        <input type="text" name="q" placeholder="Search machine...">
+                        <button type="submit">Search</button>
+                    </form>
+                </div>
+
+                <!-- LINK TO HILDEN PAGE -->
+                <div class="machine-card">
+                    <a href="hilden.html">
+                        <span class="machine-title">💧 Hilden 250 BPM Filler</span>
+                        <span style="color: #f37021; font-size: 18px;">&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- LINK TO TULA PAGE -->
+                <div class="machine-card">
+                    <a href="tula.html">
+                        <span class="machine-title">🏷️ Tula BOPP Labeller</span>
+                        <span style="color: #f37021; font-size: 18px;">&rarr;</span>
+                    </a>
+                </div>
+
+                <div style="text-align: center; margin-top: 25px; margin-bottom: 10px;">
+                    <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">Connect with us</p>
+                    <div style="display: flex; justify-content: center; gap: 12px;">
+                        <a href="#" target="_blank" style="background: #1877f2; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none;"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" target="_blank" style="background: #e1306c; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none;"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" target="_blank" style="background: #0077b5; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none;"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer" style="border-top: none; padding-top: 10px;">
+                    <p>&copy; 2024 Tech Term Solutions. <br>
+                        <a href="https://wa.me/+919832207841" target="_blank">@asikikbalofficial</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function validatePass() {
+            var user = document.getElementById('u').value;
+            var pass = document.getElementById('p').value;
+            
+            if (user === 'admin' && pass === 'ashik123') { 
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('hero-section').style.display = 'none'; 
+                document.getElementById('dashboard-section').style.display = 'block';
+            } else { 
+                document.getElementById('err').style.display = 'block'; 
+            }
+        }
+
+        async function fetchCustomerLocation() {
+            try {
+                const response = await fetch('https://ipwho.is/');
+                const data = await response.json();
+                if(data.success) {
+                    document.getElementById('customer-ip').innerText = 'IP: ' + data.ip;
+                    document.getElementById('customer-ip').style.display = 'block';
+                    document.getElementById('customer-location').innerText = 'Location: ' + data.city + ', ' + data.country;
+                    document.getElementById('customer-location').style.display = 'block';
+                }
+            } catch (error) {}
+        }
+
+        window.onload = function() {
+            fetchCustomerLocation();
+        };
+    </script>
+</body>
+</html>
