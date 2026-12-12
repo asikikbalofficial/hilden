@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Our Services & Feedback - Tech Term Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #111827; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+
+    /* MOBILE FRAME */
+    .phone-frame {
+        width: 100%; max-width: 420px; height: 85vh; max-height: 850px;
+        background: #f4f6f9; border-radius: 40px; border: 12px solid #222;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 0 10px rgba(0,0,0,0.5);
+        overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: thin;
+    }
+    .phone-frame::-webkit-scrollbar { width: 6px; }
+    .phone-frame::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    .phone-notch {
+        position: sticky; top: 0; left: 50%; transform: translateX(-50%);
+        width: 120px; height: 25px; background: #222;
+        border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;
+        z-index: 9999; margin-bottom: -25px;
+    }
+
+    @media (max-width: 500px) {
+        body { background-color: #f4f6f9; padding: 0; align-items: flex-start; }
+        .phone-frame { max-width: 100%; height: 100vh; max-height: none; border: none; border-radius: 0; box-shadow: none; }
+        .phone-notch { display: none; }
+    }
+
+    /* NAVBAR */
+    .navbar { background-color: #0f172a; padding: 30px 20px 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f37021; }
+    .brand-title { font-size: 18px; color: #ffffff; font-weight: 800; margin: 0; }
+    .brand-title span { color: #f37021; }
+    .brand-subtitle { margin: 3px 0 0 0; font-size: 10px; color: #94a3b8; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+    
+    /* Back button */
+    .back-btn { background: #1e293b; color: #f37021; padding: 8px 15px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 600; border: 1px solid #334155; }
+
+    .content { padding: 20px; }
+    .page-title { color: #0f172a; font-size: 22px; font-weight: 800; margin-bottom: 5px; }
+    .page-subtitle { color: #64748b; font-size: 13px; margin-bottom: 25px; }
+
+    /* SERVICES SECTION */
+    .service-list { margin-bottom: 30px; }
+    .service-item { 
+        background: #ffffff; border-radius: 10px; padding: 15px; margin-bottom: 12px; 
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid #f37021;
+        display: flex; align-items: flex-start; gap: 12px;
+    }
+    .service-icon { color: #f37021; font-size: 20px; margin-top: 2px; }
+    .service-text h4 { color: #0f172a; font-size: 15px; margin-bottom: 4px; }
+    .service-text p { color: #64748b; font-size: 12px; line-height: 1.4; }
+
+    /* WORK GALLERY */
+    .section-header { color: #0f172a; font-size: 18px; font-weight: 800; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 30px; }
+    .gallery-item {
+        background: #e2e8f0; border-radius: 8px; overflow: hidden; height: 120px; position: relative;
+        border: 1px solid #cbd5e1; display: flex; justify-content: center; align-items: center;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-label {
+        position: absolute; bottom: 0; left: 0; width: 100%; background: rgba(15, 23, 42, 0.8);
+        color: white; font-size: 10px; padding: 4px; text-align: center; font-weight: 600;
+    }
+
+    /* FEEDBACK SECTION */
+    .feedback-card {
+        background: #ffffff; border-radius: 10px; padding: 15px; margin-bottom: 15px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: relative;
+    }
+    .quote-icon { position: absolute; top: 10px; right: 15px; color: #f1f5f9; font-size: 40px; z-index: 1; }
+    .feedback-text { position: relative; z-index: 2; font-size: 13px; color: #334155; font-style: italic; line-height: 1.5; margin-bottom: 12px; }
+    .client-info { display: flex; align-items: center; gap: 10px; border-top: 1px solid #f1f5f9; padding-top: 10px; }
+    .client-avatar { width: 30px; height: 30px; background: #0f172a; color: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 12px; }
+    .client-name { font-size: 12px; font-weight: 700; color: #0f172a; display: block; }
+    .client-loc { font-size: 10px; color: #64748b; }
+    .stars { color: #f59e0b; font-size: 10px; margin-top: 2px; }
+
+    /* CONTACT BOX */
+    .contact-box {
+        background: #0f172a; border-radius: 10px; padding: 20px; text-align: center; margin-top: 20px;
+        border-bottom: 4px solid #f37021;
+    }
+    .contact-box p { color: #94a3b8; font-size: 12px; margin-bottom: 15px; }
+    .contact-box a {
+        display: inline-block; background: #f37021; color: white; padding: 10px 20px;
+        border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 14px;
+    }
+
+    /* FOOTER */
+    .footer { text-align: center; padding: 20px; font-size: 11px; color: #64748b; }
+</style>
+</head>
+<body>
+
+    <div class="phone-frame">
+        <div class="phone-notch"></div>
+
+        <!-- NAVBAR -->
+        <div class="navbar">
+            <div>
+                <h1 class="brand-title">TECH TERM <span>SOLUTIONS</span></h1>
+                <p class="brand-subtitle">Our Portfolio</p>
+            </div>
+            <a href="index.html#dashboard" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+        </div>
+
+        <div class="content">
+            <h2 class="page-title">Services & Feedback</h2>
+            <p class="page-subtitle">Professional maintenance and drive solutions across the industry.</p>
+
+            <!-- 1. SERVICES LIST -->
+            <div class="service-list">
+                <div class="service-item">
+                    <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <div class="service-text">
+                        <h4>Machine Maintenance</h4>
+                        <p>Routine and breakdown maintenance for Filler, Labeller, and Blow molding machines.</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="service-text">
+                        <h4>Drive Parameter Setup</h4>
+                        <p>Optimization and configuration of Danfoss VLT drives (FC 302, FC 51, FC 102).</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"><i class="fa-solid fa-gears"></i></div>
+                    <div class="service-text">
+                        <h4>Motion Control & Sync</h4>
+                        <p>MCO305 setup for precise label placement and hot melt glue synchronization.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. WORK GALLERY -->
+            <h3 class="section-header">Our Recent Work</h3>
+            <div class="gallery-grid">
+                <!-- Replace the image source (src) with your actual image link -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80" alt="Work 1">
+                    <div class="gallery-label">Filler Drive Setup</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=400&q=80" alt="Work 2">
+                    <div class="gallery-label">BOPP Labeller Sync</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&q=80" alt="Work 3">
+                    <div class="gallery-label">Hot Melt Glue System</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?w=400&q=80" alt="Work 4">
+                    <div class="gallery-label">Motor AMA Testing</div>
+                </div>
+            </div>
+
+            <!-- 3. CLIENT FEEDBACK -->
+            <h3 class="section-header">Client Feedback</h3>
+            
+            <!-- Copy the feedback card to add new feedback -->
+            <div class="feedback-card">
+                <i class="fa-solid fa-quote-right quote-icon"></i>
+                <div class="feedback-text">"Asik Ikbal from Tech Term Solutions fixed our Hilden Filler drive issue within 2 hours. His knowledge of FC 302 parameters is excellent."</div>
+                <div class="client-info">
+                    <div class="client-avatar">R</div>
+                    <div>
+                        <span class="client-name">Rahul Sharma</span>
+                        <span class="client-loc">Production Manager, ABC Beverages</span>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-card">
+                <i class="fa-solid fa-quote-right quote-icon"></i>
+                <div class="feedback-text">"We were facing frequent label cutting issues on our Tula Labeller. His MCO305 sync tuning completely solved the problem."</div>
+                <div class="client-info">
+                    <div class="client-avatar">M</div>
+                    <div>
+                        <span class="client-name">Md. Imran</span>
+                        <span class="client-loc">Maintenance Head, XYZ Packaging</span>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. CALL TO ACTION -->
+            <div class="contact-box">
+                <p>Need expert maintenance for your PET packaging line?</p>
+                <a href="https://wa.me/+919832207841" target="_blank"><i class="fa-brands fa-whatsapp"></i> Book a Service Now</a>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>&copy; 2024 Tech Term Solutions. <br>
+                <a href="https://wa.me/+919832207841" target="_blank" style="color: #f37021; font-weight: 700; text-decoration: none;">@asikikbalofficial</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

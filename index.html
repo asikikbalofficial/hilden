@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Tech Term Solutions</title>
+<title>Tech Term Solutions - Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -92,6 +92,7 @@
         <div class="phone-notch"></div>
         
         <div class="app-content">
+            <!-- NAVBAR -->
             <div class="navbar">
                 <div class="brand-wrap">
                     <div class="brand-logo">
@@ -113,6 +114,7 @@
                 </div>
             </div>
 
+            <!-- HERO SECTION -->
             <div class="hero-section" id="hero-section">
                 <h2 class="hero-title">Expert Guidance for <span>PET Bottle Packaging</span></h2>
                 <p class="hero-desc">Machine Specialist providing troubleshooting, parameter optimization, and maintenance for Filler and Labeller machines.</p>
@@ -122,23 +124,27 @@
                 </div>
             </div>
 
+            <!-- LOGIN SECTION (User ID & Password Pre-filled) -->
             <div id="login-section">
                 <div class="login-box">
                     <h2>Client Login</h2>
                     <p>Enter credentials to access the Parameter Library.</p>
                     <div class="input-group">
                         <label>User ID</label>
-                        <input type="text" id="u" placeholder="Enter User ID">
+                        <!-- value="admin" আগে থেকেই দেওয়া আছে -->
+                        <input type="text" id="u" value="admin" placeholder="Enter User ID">
                     </div>
                     <div class="input-group">
                         <label>Password</label>
-                        <input type="password" id="p" placeholder="Enter Password">
+                        <!-- value="ashik123" আগে থেকেই দেওয়া আছে -->
+                        <input type="password" id="p" value="ashik123" placeholder="Enter Password">
                     </div>
                     <button type="button" class="login-btn" onclick="validatePass()">Access Library</button>
                     <p id="err" style="color: #ef4444; font-size: 12px; font-weight: 600; margin-top: 10px; display: none;">Invalid Credentials!</p>
                 </div>
             </div>
 
+            <!-- DASHBOARD SECTION -->
             <div id="dashboard-section">
                 <div class="search-container">
                     <form class="search-form" method="GET" action="">
@@ -147,7 +153,7 @@
                     </form>
                 </div>
 
-                <!-- LINK TO HILDEN PAGE -->
+                <!-- HILDEN FILLER -->
                 <div class="machine-card">
                     <a href="hilden.html">
                         <span class="machine-title">💧 Hilden 250 BPM Filler</span>
@@ -155,7 +161,7 @@
                     </a>
                 </div>
 
-                <!-- LINK TO TULA PAGE -->
+                <!-- TULA LABELLER -->
                 <div class="machine-card">
                     <a href="tula.html">
                         <span class="machine-title">🏷️ Tula BOPP Labeller</span>
@@ -163,6 +169,15 @@
                     </a>
                 </div>
 
+                <!-- SERVICES & FEEDBACK CARD -->
+                <div class="machine-card" style="border-left: 4px solid #10b981;">
+                    <a href="services.html">
+                        <span class="machine-title">🛠️ Our Services & Feedback</span>
+                        <span style="color: #10b981; font-size: 18px;">&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- SOCIAL MEDIA -->
                 <div style="text-align: center; margin-top: 25px; margin-bottom: 10px;">
                     <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">Connect with us</p>
                     <div style="display: flex; justify-content: center; gap: 12px;">
@@ -172,6 +187,7 @@
                     </div>
                 </div>
 
+                <!-- FOOTER -->
                 <div class="footer" style="border-top: none; padding-top: 10px;">
                     <p>&copy; 2024 Tech Term Solutions. <br>
                         <a href="https://wa.me/+919832207841" target="_blank">@asikikbalofficial</a>
@@ -181,6 +197,7 @@
         </div>
     </div>
 
+    <!-- SCRIPTS -->
     <script>
         function validatePass() {
             var user = document.getElementById('u').value;
